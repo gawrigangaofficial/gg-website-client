@@ -178,7 +178,7 @@ const Home = () => {
           </StoryPanel>
           <StoryPanel title="Gifts and the studio" tone="cream">
             <p>
-              <Link to="/combos" className="font-semibold text-primary">Spiritual gift sets</Link> pair a mala or bracelet with a spray for Diwali, weddings, and home use.
+              <Link to="/combos" className="font-semibold text-primary">Spiritual gift sets</Link> pair a mala or bracelet with a spray for festivals, weddings, and home use.
               Offices, temples, and wedding counts above a normal checkout can use the <Link to="/corporate-bulk-orders" className="font-semibold text-primary">corporate and festival gifting</Link> quote.
               {' '}<Link to="/purpose-products" className="font-semibold text-primary">Products by purpose</Link> group the same catalog by how you plan to use it.
               Read <Link to="/about" className="font-semibold text-primary">about Gawri Ganga</Link> and <Link to="/contact" className="font-semibold text-primary">contact the Noida studio</Link> if you want help before you order.
@@ -211,7 +211,7 @@ const Home = () => {
             Shop Nepali Rudraksha when you want a bead for japa. Shop a Tulsi mala when the practice is naam jap. Shop a Karungali mala when you want the dark ebony wood. Shop a Rudraksha bracelet when the bead should stay on the wrist through work and travel. Each product page names the piece, shows the photo, and lists the price in rupees before you pay. Compare that name with the picture. A mukhi count belongs in the title, not only in a caption under the image.
             Gawri Ganga dispatches from Sector 27, Noida, Uttar Pradesh, to serviceable pin codes across India. The <Link to="/shipping-policy" className="font-semibold text-primary">shipping policy</Link> explains the timeline. Cash on delivery is offered on most of those pin codes. If a pin code is outside the service area, the checkout says so before the order is placed.
             Keep the parcel closed until you are ready to look at the bead or the wood in daylight. Rinse a Rudraksha with clean water and dry it fully. Do not soak a Tulsi mala or a Karungali mala. Store each strand in a cloth pouch, away from perfume and a closed hot car. Wear the piece with a short mantra you already know. Take Rudraksha off for soap and swimming.
-            Gift sets are for Diwali, weddings, and a home puja shelf. A larger run for an office, a temple, or a wedding count uses the bulk quote, where you share the city, the date, and the quantity. The about page tells the studio story. The contact page reaches support at support@gawriganga.com on weekdays. Guides on this domain explain why each piece is worn, how to check a bracelet, and how to care for the wood. Read those pages, then return to the shop and choose the bead, the mala, or the spray that matches the practice.
+            Gift sets are for festivals, weddings, and a home puja shelf. A larger run for an office, a temple, or a wedding count uses the bulk quote, where you share the city, the date, and the quantity. The about page tells the studio story. The contact page reaches support at support@gawriganga.com on weekdays. Guides on this domain explain why each piece is worn, how to check a bracelet, and how to care for the wood. Read those pages, then return to the shop and choose the bead, the mala, or the spray that matches the practice.
           </p>
         </StoryPanel>
         <StoryPanel title="Share Gawri Ganga" wide>

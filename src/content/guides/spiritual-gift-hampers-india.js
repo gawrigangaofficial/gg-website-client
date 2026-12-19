@@ -1,16 +1,16 @@
 export default {
   slug: 'spiritual-gift-hampers-india',
-  title: 'Spiritual Gift Hamper Ideas for Diwali, Weddings and More',
+  title: 'Spiritual Gift Hamper Ideas for Weddings, Festivals and More',
   seoTitle: 'Spiritual Gift Hamper Ideas for Every Budget',
   description:
-    'Build a spiritual gift hamper in India: Rudraksha, Tulsi mala and bracelet ideas for Diwali, weddings and return gifts, by budget, plus bulk orders.',
+    'Build a spiritual gift hamper in India: Rudraksha, Tulsi mala and bracelet ideas for festivals, weddings and return gifts, by budget, plus bulk orders.',
   excerpt:
     'Gift ideas built around Rudraksha, Tulsi, Karungali, bracelets and room sprays, sorted by occasion and budget, with a note on what to write on the card.',
   category: 'Gifts and combos',
   keywords: {
     primary: 'spiritual gift hamper',
     secondary: [
-      'diwali spiritual gifts',
+      'festival spiritual gifts',
       'rudraksha gift set',
       'tulsi mala gift',
       'return gift ideas',
@@ -61,14 +61,14 @@ export default {
       ],
     },
     {
-      h2: 'Diwali spiritual gifts and other occasions',
+      h2: 'Spiritual gifts for festivals and other occasions',
       body: [
         {
           table: {
             head: ['Occasion', 'Gift idea', 'Why it fits'],
             rows: [
-              ['Diwali', 'Room spray plus a Tulsi or Rudraksha mala', 'Puja is at the centre of the festival, so a practice-based gift is used right away'],
-              ['Bhai Dooj and Raksha Bandhan', 'Rudraksha bracelet or pyrite bracelet', 'A bracelet is easy for a brother to wear daily'],
+              ['Festivals', 'Room spray plus a Tulsi or Rudraksha mala', 'Puja is at the centre of most festivals, so a practice-based gift is used right away'],
+              ['Raksha Bandhan', 'Rudraksha bracelet or pyrite bracelet', 'A bracelet is easy for a brother to wear daily'],
               ['Wedding', 'Karungali and Rudraksha combo or Sphatik mala', 'A lasting piece for the new home'],
               ['Housewarming', 'Room spray, Tulsi japa mala', 'Suits a new pooja room'],
               ['Birthday', 'Bracelet or small mala', 'Personal and easy to wear'],
@@ -76,7 +76,7 @@ export default {
             ],
           },
         },
-        `For Diwali, order early. Dispatch takes 2 to 4 business days, and delivery takes 5 to 7 business days in the same state and 7 to 14 elsewhere. Our [festivals and gifting](/shop/festivals) collection groups the pieces we suggest for the season.`,
+        `For festival season, order early. Dispatch takes 2 to 4 business days, and delivery takes 5 to 7 business days in the same state and 7 to 14 elsewhere. Our [festivals and gifting](/shop/festivals) collection groups the pieces we suggest for the season.`,
       ],
     },
     {
@@ -99,7 +99,7 @@ export default {
         `Keep the note short and sincere. A line or two is enough. Some examples:`,
         {
           ul: [
-            `For Diwali: "Wishing your home light and peace this Diwali."`,
+            `For a festival: "Wishing your home light and peace this festive season."`,
             `For a new job: "Best wishes for the new chapter. May you work with a steady mind."`,
             `For a wedding: "Blessings and good wishes for your new home."`,
             `For an elder: "With respect, a small gift for your daily prayers."`,
@@ -118,8 +118,8 @@ export default {
   ],
   faqs: [
     {
-      q: 'What is a good spiritual gift hamper for Diwali?',
-      a: 'A room spray with a Tulsi or Rudraksha mala works well, since puja is central to Diwali. Add a short handwritten note. Order early, as dispatch takes 2 to 4 business days and delivery takes 5 to 14 days depending on location.',
+      q: 'What is a good spiritual gift hamper for a festival?',
+      a: 'A room spray with a Tulsi or Rudraksha mala works well, since puja is central to most Indian festivals. Add a short handwritten note. Order early, as dispatch takes 2 to 4 business days and delivery takes 5 to 14 days depending on location.',
     },
     {
       q: 'What can I give as a return gift that is spiritual?',

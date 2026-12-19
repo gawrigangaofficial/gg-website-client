@@ -207,7 +207,7 @@ const Accessories = () => {
                 key={chip.name}
                 type="button"
                 onClick={() => handleFilterChange('subcategory', chip.name)}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${
+                className={`shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold md:px-3 md:py-1.5 md:text-xs ${
                   active ? 'bg-primary text-white' : 'bg-white text-stone-700 ring-1 ring-orange-200'
                 }`}
               >

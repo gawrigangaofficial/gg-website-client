@@ -229,7 +229,7 @@ export default function CorporateBulkInquiryForm({ source = 'corporate_page' }) 
             value={form.timeline}
             onChange={handleChange}
             className={inputClass}
-            placeholder="e.g. needed before Diwali, recurring monthly..."
+            placeholder="e.g. needed before a festival, recurring monthly..."
           />
         </div>
       </div>

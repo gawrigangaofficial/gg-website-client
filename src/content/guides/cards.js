@@ -417,7 +417,7 @@ export const GUIDE_CARDS = [
   },
   {
     "slug": "spiritual-gift-hampers-india",
-    "title": "Spiritual Gift Hamper Ideas for Diwali, Weddings and More",
+    "title": "Spiritual Gift Hamper Ideas for Weddings, Festivals and More",
     "excerpt": "Gift ideas built around Rudraksha, Tulsi, Karungali, bracelets and room sprays, sorted by occasion and budget, with a note on what to write on the card.",
     "category": "Gifts and combos",
     "readMinutes": 8,

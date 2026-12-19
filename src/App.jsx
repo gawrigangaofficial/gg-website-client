@@ -5,7 +5,7 @@ import CookieConsent from './components/CookieConsent'
 import RouteSeo from './components/RouteSeo'
 import Footer from './components/Footer'
 import ShopAssistant from './components/ShopAssistant'
-import DhoopDecor from './components/DhoopDecor'
+import WhatsAppFab from './components/WhatsAppFab'
 import Loader from './components/Loader'
 import { ToastProvider } from './components/Toaster'
 import { CartProvider } from './context/CartContext'
@@ -71,7 +71,7 @@ const App = () => {
       <AuthProvider>
         <CartProvider>
           <WishlistProvider>
-            <div className="flex min-h-screen flex-col pb-[var(--gg-tabbar-offset)] md:pb-0">
+            <div className="flex min-h-screen flex-col">
               <RouteSeo />
               <ScrollToTop />
               <CookieConsent />
@@ -130,7 +130,7 @@ const App = () => {
                 )}
               </main>
               <ShopAssistant />
-              <DhoopDecor />
+              <WhatsAppFab />
               <Footer />
             </div>
           </WishlistProvider>

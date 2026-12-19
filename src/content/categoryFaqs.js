@@ -116,7 +116,7 @@ export const CATEGORY_FAQS = {
     },
     {
       question: 'Can these sets be used as festival or wedding gifts?',
-      answer: 'Yes. Combos work well for Diwali, Bhai Dooj, weddings and return gifts. For a larger order, use the corporate quote form.',
+      answer: 'Yes. Combos work well for festivals, weddings and return gifts. For a larger order, use the corporate quote form.',
     },
     {
       question: 'Do you take bulk or corporate orders?',

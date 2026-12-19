@@ -40,7 +40,7 @@ const Footer = () => {
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Namaste! I need help choosing a Rudraksha.')}`
 
   return (
-    <footer id="site-footer" className="mt-auto bg-[#7f1d2e] text-white">
+    <footer id="site-footer" className="mt-auto bg-[#7f1d2e] pb-[var(--gg-tabbar-offset)] text-white md:pb-0">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
         <div className="grid gap-10 lg:grid-cols-[280px_1fr]">
         {/* Brand: logo, promise and how to reach us */}

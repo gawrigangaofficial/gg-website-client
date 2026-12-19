@@ -90,7 +90,7 @@ const ProductCard = ({
           <button
             type="button"
             onClick={handleWishlistClick}
-            className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#e07830]"
+            className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#e07830] before:absolute before:-inset-2.5"
             aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
           >
             {inWishlist ? <FaHeart className="text-xs" /> : <FaRegHeart className="text-xs" />}

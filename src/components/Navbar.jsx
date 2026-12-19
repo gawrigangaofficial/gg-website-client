@@ -8,7 +8,7 @@ import mobileIcon from "../assets/icon-m.webp";
 import {
   LuCircleUserRound,
   LuGem,
-  LuHouse,
+  LuGift,
   LuLayoutGrid,
   LuLeaf,
   LuSearch,
@@ -96,19 +96,12 @@ const desktopPill =
 const desktopPillActive =
   "gg-desk-pill-active inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-[15px] font-semibold text-white";
 
-const BOTTOM_NAV_ITEMS = [
-  { name: "Home", href: "/", icon: LuHouse },
-  { name: "Accessories", href: "/accessories", icon: LuGem },
-  { name: "Search", action: "search", icon: LuSearch },
-  { name: "Rudraksha", href: "/rudraksha", icon: GiPrayerBeads },
-  { name: "Sprays", href: "/sprays", icon: LuSparkles },
-];
-
 const MOBILE_CHIPS = [
   { name: "All", href: "/", icon: LuLayoutGrid },
-  { name: "Diwali", href: "/#diwali-offers", icon: LuSparkles },
+  { name: "Combos", href: "/combos", icon: LuGift },
   { name: "Rudraksha", href: "/rudraksha", icon: GiPrayerBeads },
   { name: "Tulsi", href: "/tulsimala", icon: LuLeaf },
+  { name: "Accessories", href: "/accessories", icon: LuGem },
   { name: "Sprays", href: "/sprays", icon: LuSparkles },
 ];
 
@@ -326,6 +319,7 @@ function DesktopSearch() {
 }
 
 const Navbar = () => {
+  const chipsRef = useRef(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [headerCompact, setHeaderCompact] = useState(false);
@@ -383,7 +377,7 @@ const Navbar = () => {
   ];
 
   const desktopPills = [
-    { name: "Diwali offers", href: "/#diwali-offers", badge: "Sale" },
+    { name: "Offers", href: "/#offers", badge: "Sale" },
     { name: "Rudraksha", href: "/rudraksha" },
     { name: "Tulsi Mala", href: "/tulsimala" },
     { name: "Bracelets", href: `/accessories?subcategory=${encodeURIComponent("Bracelet")}` },
@@ -498,6 +492,14 @@ const Navbar = () => {
   }, [headerCompact]);
 
   useEffect(() => {
+    const row = chipsRef.current;
+    const current = row?.querySelector('[aria-current="page"]');
+    if (row && current) {
+      row.scrollTo({ left: current.offsetLeft - (row.clientWidth - current.offsetWidth) / 2, behavior: "auto" });
+    }
+  }, [location.pathname, location.hash, headerCompact]);
+
+  useEffect(() => {
     const el = headerRef.current;
     if (!el) return undefined;
     const update = () => {
@@ -593,6 +595,10 @@ const Navbar = () => {
               overscroll-behavior: contain;
               padding-bottom: var(--gg-tabbar-offset);
             }
+            /* The menu is a card inset 0.7rem from the screen edges. */
+            .mobile-nav-drawer {
+              padding: 0.6rem 0.7rem calc(1rem + env(safe-area-inset-bottom, 0px));
+            }
           }
         `}</style>
       <header
@@ -619,13 +625,15 @@ const Navbar = () => {
 
         <div className={`gg-diwali-header md:hidden ${headerCompact ? "gg-diwali-header-compact" : ""}`}>
           <nav
-            className="relative grid h-14 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center px-1.5"
+            className="relative grid h-14 grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center px-3"
             aria-label="Mobile"
           >
             <button
               type="button"
               onClick={toggleMenu}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white"
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 transition-all active:scale-95 ${
+                isMenuOpen ? "bg-white text-[#c2410c] ring-white" : "bg-white/20 text-white ring-white/40"
+              }`}
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
             >
@@ -639,12 +647,23 @@ const Navbar = () => {
             >
               <img src={mobileIcon} alt="Gawri Ganga" className="h-9 w-9 object-contain" />
             </Link>
-            <div className="col-start-3 flex items-center text-white">
+            <div className="col-start-3 flex items-center gap-2 text-white">
+              <button
+                type="button"
+                onClick={toggleSearch}
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 transition-all active:scale-95 ${
+                  searchOpen ? "bg-white text-[#c2410c] ring-white" : "bg-white/20 text-white ring-white/40"
+                }`}
+                aria-label={searchOpen ? "Close search" : "Search products"}
+                aria-expanded={searchOpen}
+              >
+                <LuSearch className="text-xl" />
+              </button>
               <Link
                 to={isAuthenticated ? "/profile" : "/login"}
                 state={isAuthenticated ? undefined : { from: location }}
                 onClick={closeMenu}
-                className="inline-flex h-10 w-10 items-center justify-center"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/40 active:scale-95"
                 aria-label={isAuthenticated ? "Account" : "Sign in or sign up"}
               >
                 <LuCircleUserRound className="text-xl" />
@@ -653,7 +672,7 @@ const Navbar = () => {
                 to="/cart"
                 state={{ backgroundLocation: location }}
                 onClick={closeMenu}
-                className="relative inline-flex h-10 w-10 items-center justify-center"
+                className="relative inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/40 active:scale-95"
                 aria-label="Cart"
               >
                 <CgShoppingBag className="text-xl" />
@@ -666,7 +685,7 @@ const Navbar = () => {
             </div>
           </nav>
           {!headerCompact && (
-            <ul className="flex gap-2 overflow-x-auto px-3 pb-3">
+            <ul ref={chipsRef} className="flex gap-2 overflow-x-auto px-3 pb-3 [scrollbar-width:none]">
               {MOBILE_CHIPS.map((chip) => {
                 const Icon = chip.icon;
                 const chipPath = chip.href.split('#')[0] || '/'
@@ -681,6 +700,7 @@ const Navbar = () => {
                     <Link
                       to={chip.href}
                       onClick={closeMenu}
+                      aria-current={active ? "page" : undefined}
                       className={`flex min-w-16 flex-col items-center gap-1 rounded-2xl px-2 py-1.5 text-[10px] font-semibold ${
                         active ? "bg-white text-[#9a2740] shadow-sm" : "text-amber-50"
                       }`}
@@ -1001,20 +1021,25 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="mobile-nav-drawer border-t border-gray-200 bg-white shadow-lg lg:hidden">
-            <div className="flex flex-col py-4">
-              <div className="grid grid-cols-2 gap-2 px-4 pb-3">
+          <div
+            className="mobile-nav-drawer lg:hidden"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) closeMenu();
+            }}
+          >
+            <div className="flex flex-col gap-0.5 rounded-3xl bg-white p-2 shadow-xl ring-1 ring-[#E9DFC4]">
+              <div className="grid grid-cols-2 gap-2 pb-2">
                 <Link
                   to={`/accessories?subcategory=${encodeURIComponent("Bracelet")}`}
                   onClick={closeMenu}
-                  className="rounded-xl bg-primary/10 px-3 py-3 text-center text-sm font-bold text-primary"
+                  className="rounded-2xl bg-orange-50 px-3 py-3 text-center text-sm font-bold text-[#c2410c] ring-1 ring-orange-100"
                 >
                   Bracelets
                 </Link>
                 <Link
                   to={`/accessories?subcategory=${encodeURIComponent("Mala")}`}
                   onClick={closeMenu}
-                  className="rounded-xl bg-primary/10 px-3 py-3 text-center text-sm font-bold text-primary"
+                  className="rounded-2xl bg-orange-50 px-3 py-3 text-center text-sm font-bold text-[#c2410c] ring-1 ring-orange-100"
                 >
                   Malas
                 </Link>
@@ -1032,15 +1057,15 @@ const Navbar = () => {
                   return (
                     <div
                       key={item.name}
-                      className="border-b border-gray-100 last:border-0"
+                      className=""
                     >
                       <button
                         type="button"
                         onClick={() => setMobileRudrakshaOpen((o) => !o)}
-                        className={`flex w-full items-center justify-between px-6 py-3.5 text-left text-lg font-semibold transition-colors ${
+                        className={`flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-[15px] font-semibold transition-colors ${
                           rudrakshaActive || mobileRudrakshaOpen
-                            ? "text-primary font-bold bg-primary/10 border-l-4 border-primary"
-                            : "text-gray-700 hover:bg-primary/5"
+                            ? "bg-orange-50 text-[#c2410c]"
+                            : "text-stone-800 active:bg-orange-50"
                         }`}
                         aria-expanded={mobileRudrakshaOpen}
                       >
@@ -1051,11 +1076,11 @@ const Navbar = () => {
                         />
                       </button>
                       {mobileRudrakshaOpen && (
-                        <div className="mx-4 mb-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-md ring-1 ring-gray-950/5">
+                        <div className="mx-1 mb-2 mt-1 rounded-2xl bg-stone-50 p-3 ring-1 ring-stone-200/70">
                           <Link
                             to="/rudraksha"
                             onClick={closeMenu}
-                            className="mb-4 block rounded-xl bg-primary/12 py-3.5 text-center text-base font-bold text-primary ring-1 ring-primary/15"
+                            className="mb-4 block rounded-xl bg-white py-3 text-center text-sm font-bold text-[#c2410c] ring-1 ring-orange-200"
                           >
                             View all Rudraksha
                           </Link>
@@ -1068,7 +1093,7 @@ const Navbar = () => {
                                 key={l.label}
                                 to={l.to}
                                 onClick={closeMenu}
-                                className="flex min-h-12 items-center justify-center rounded-xl border border-gray-100 bg-gray-50 py-2 text-sm font-semibold text-gray-800 active:bg-primary/15 active:text-primary"
+                                className="flex min-h-12 items-center justify-center rounded-xl bg-white py-2 text-sm font-semibold text-stone-800 ring-1 ring-stone-200 active:bg-orange-50 active:text-[#c2410c]"
                               >
                                 {l.label}
                               </Link>
@@ -1086,15 +1111,15 @@ const Navbar = () => {
                   return (
                     <div
                       key={item.name}
-                      className="border-b border-gray-100 last:border-0"
+                      className=""
                     >
                       <button
                         type="button"
                         onClick={() => setMobileAccessoriesOpen((o) => !o)}
-                        className={`flex w-full items-center justify-between px-6 py-3.5 text-left text-lg font-semibold transition-colors ${
+                        className={`flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-[15px] font-semibold transition-colors ${
                           accActive || mobileAccessoriesOpen
-                            ? "text-primary font-bold bg-primary/10 border-l-4 border-primary"
-                            : "text-gray-700 hover:bg-primary/5"
+                            ? "bg-orange-50 text-[#c2410c]"
+                            : "text-stone-800 active:bg-orange-50"
                         }`}
                         aria-expanded={mobileAccessoriesOpen}
                       >
@@ -1105,11 +1130,11 @@ const Navbar = () => {
                         />
                       </button>
                       {mobileAccessoriesOpen && (
-                        <div className="mx-4 mb-4 rounded-2xl border border-gray-200 bg-white p-3 shadow-md ring-1 ring-gray-950/5">
+                        <div className="mx-1 mb-2 mt-1 rounded-2xl bg-stone-50 p-3 ring-1 ring-stone-200/70">
                           <Link
                             to="/accessories"
                             onClick={closeMenu}
-                            className="mb-3 block rounded-xl bg-primary/12 py-3.5 text-center text-base font-bold text-primary ring-1 ring-primary/15"
+                            className="mb-3 block rounded-xl bg-white py-3 text-center text-sm font-bold text-[#c2410c] ring-1 ring-orange-200"
                           >
                             View all accessories
                           </Link>
@@ -1122,7 +1147,7 @@ const Navbar = () => {
                                 key={l.label}
                                 to={l.to}
                                 onClick={closeMenu}
-                                className="rounded-xl px-4 py-3 text-base font-semibold text-gray-800 active:bg-primary/10 active:text-primary"
+                                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-stone-800 active:bg-white active:text-[#c2410c]"
                               >
                                 {l.label}
                               </Link>
@@ -1139,15 +1164,15 @@ const Navbar = () => {
                   return (
                     <div
                       key={item.name}
-                      className="border-b border-gray-100 last:border-0"
+                      className=""
                     >
                       <button
                         type="button"
                         onClick={() => setMobileTulsiOpen((o) => !o)}
-                        className={`flex w-full items-center justify-between px-6 py-3.5 text-left text-lg font-semibold transition-colors ${
+                        className={`flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-[15px] font-semibold transition-colors ${
                           tulsiActive || mobileTulsiOpen
-                            ? "text-primary font-bold bg-primary/10 border-l-4 border-primary"
-                            : "text-gray-700 hover:bg-primary/5"
+                            ? "bg-orange-50 text-[#c2410c]"
+                            : "text-stone-800 active:bg-orange-50"
                         }`}
                         aria-expanded={mobileTulsiOpen}
                       >
@@ -1158,11 +1183,11 @@ const Navbar = () => {
                         />
                       </button>
                       {mobileTulsiOpen && (
-                        <div className="mx-4 mb-4 rounded-2xl border border-gray-200 bg-white p-3 shadow-md ring-1 ring-gray-950/5">
+                        <div className="mx-1 mb-2 mt-1 rounded-2xl bg-stone-50 p-3 ring-1 ring-stone-200/70">
                           <Link
                             to="/tulsimala"
                             onClick={closeMenu}
-                            className="mb-3 block rounded-xl bg-primary/12 py-3.5 text-center text-base font-bold text-primary ring-1 ring-primary/15"
+                            className="mb-3 block rounded-xl bg-white py-3 text-center text-sm font-bold text-[#c2410c] ring-1 ring-orange-200"
                           >
                             View all Tulsi Mala
                           </Link>
@@ -1175,7 +1200,7 @@ const Navbar = () => {
                                 key={l.label}
                                 to={l.to}
                                 onClick={closeMenu}
-                                className="rounded-xl px-4 py-3 text-base font-semibold text-gray-800 active:bg-primary/10 active:text-primary"
+                                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-stone-800 active:bg-white active:text-[#c2410c]"
                               >
                                 {l.label}
                               </Link>
@@ -1192,14 +1217,12 @@ const Navbar = () => {
                     key={item.name}
                     to={item.href}
                     onClick={closeMenu}
-                    className={`px-6 py-3.5 font-semibold transition-colors text-lg ${
+                    className={`rounded-2xl px-4 py-3 text-[15px] font-semibold transition-colors ${
                       isSprayTab
-                        ? active
-                          ? "text-primary font-bold"
-                          : "text-primary font-semibold hover:bg-primary/5"
+                        ? "text-[#c2410c] active:bg-orange-50"
                         : active
-                          ? "text-primary font-bold bg-primary/10 border-l-4 border-primary"
-                          : "text-gray-700 hover:text-primary hover:bg-primary/5"
+                          ? "bg-orange-50 text-[#c2410c]"
+                          : "text-stone-800 active:bg-orange-50"
                     }`}
                   >
                     <span className="inline-flex items-center gap-2">
@@ -1231,7 +1254,7 @@ const Navbar = () => {
                 <Link
                   to="/profile"
                   onClick={closeMenu}
-                  className="block border-b border-gray-100 px-6 py-3.5 text-lg font-semibold text-primary hover:bg-primary/5"
+                  className="block rounded-2xl px-4 py-3 text-[15px] font-semibold text-[#c2410c] active:bg-orange-50"
                 >
                   My account
                 </Link>
@@ -1240,9 +1263,9 @@ const Navbar = () => {
               <Link
                 to="/wishlist"
                 onClick={closeMenu}
-                className="flex items-center gap-3 px-6 py-3.5 text-gray-700 font-semibold hover:text-primary hover:bg-primary/5 transition-colors text-lg relative"
+                className="relative flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-semibold text-stone-800 transition-colors active:bg-orange-50"
               >
-                <FaRegHeart className="text-primary" />
+                <FaRegHeart className="text-[#c2410c]" />
                 <span>Wishlist</span>
                 {wishlistCount > 0 && (
                   <span className="ml-auto bg-primary text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
@@ -1254,82 +1277,6 @@ const Navbar = () => {
           </div>
         )}
       </header>
-
-      <nav className="gg-tabbar md:hidden" aria-label="Primary">
-        <ul className="grid grid-cols-5">
-          {BOTTOM_NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active =
-              item.action === "menu"
-                ? isMenuOpen
-                : item.action === "search"
-                  ? searchOpen
-                  : item.href === "/cart"
-                    ? location.pathname === "/cart"
-                    : item.href === "/profile"
-                      ? location.pathname.startsWith("/profile") || location.pathname.startsWith("/orders")
-                      : isActive(item.href);
-            const className = `flex min-w-0 flex-col items-center justify-center gap-0.5 overflow-hidden rounded-[1.15rem] px-0.5 py-1.5 text-[9px] font-semibold leading-none tracking-tight ${
-              active ? "gg-tab-active" : "text-stone-500"
-            }`;
-            const label = <span className="w-full truncate text-center">{item.name}</span>;
-            const icon = (
-              <span className="relative text-[1.15rem]">
-                <Icon aria-hidden />
-                {item.href === "/cart" && cartCount > 0 && (
-                  <span className="absolute -right-2 -top-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-[#9a2740] px-0.5 text-[8px] font-bold text-white">
-                    {cartCount > 9 ? "9+" : cartCount}
-                  </span>
-                )}
-              </span>
-            );
-            return (
-              <li key={item.name}>
-                {item.action === "menu" ? (
-                  <button
-                    type="button"
-                    onClick={toggleMenu}
-                    className={`${className} w-full`}
-                    aria-label={isMenuOpen ? "Close categories" : "Open categories"}
-                    aria-expanded={isMenuOpen}
-                  >
-                    {icon}
-                    {label}
-                  </button>
-                ) : item.action === "search" ? (
-                  <button
-                    type="button"
-                    onClick={toggleSearch}
-                    className={`${className} w-full`}
-                    aria-label={searchOpen ? "Close search" : "Search products"}
-                    aria-expanded={searchOpen}
-                  >
-                    {icon}
-                    {label}
-                  </button>
-                ) : (
-                  <Link
-                    to={item.href === "/profile" && !isAuthenticated ? "/login" : item.href}
-                    state={
-                      item.href === "/cart"
-                        ? { backgroundLocation: location }
-                        : item.href === "/profile" && !isAuthenticated
-                          ? { from: location }
-                          : undefined
-                    }
-                    onClick={closeMenu}
-                    className={className}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    {icon}
-                    {label}
-                  </Link>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
     </>
   );
 };
