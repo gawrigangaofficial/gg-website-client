@@ -80,7 +80,7 @@ export const SHOP_COLLECTIONS = [
     slug: 'festivals',
     title: 'Festivals and gifting',
     description:
-      'Gift sets for Diwali, Bhai Dooj, weddings, and a home puja shelf. Larger counts for an office or a wedding use the corporate quote.',
+      'Gift sets for festivals, weddings, and a home puja shelf. Larger counts for an office or a wedding use the corporate quote.',
     test: (product) => /combo/i.test(`${product.name} ${product.slug}`),
   },
   ...['Peace', 'Protection', 'Wealth', 'Health', 'Love', 'Luck', 'Courage', 'Balance'].map((purpose) => ({

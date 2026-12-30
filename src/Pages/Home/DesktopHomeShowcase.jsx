@@ -237,7 +237,7 @@ const DesktopHomeShowcase = () => {
 
   return (
     <div className="hidden bg-[#FFFAEB] md:block">
-      <section className="gg-hero-stage" aria-label="Diwali banner">
+      <section className="gg-hero-stage" aria-label="Offers banner">
         <div className="mx-auto max-w-6xl">
           <div className="gg-hero-banner overflow-hidden rounded-[1.75rem] bg-white shadow-[0_24px_50px_-28px_rgba(80,10,20,0.65)]">
             <WebsiteCarousel forcedDevice="desktop" />
@@ -247,7 +247,7 @@ const DesktopHomeShowcase = () => {
               to="/rudraksha"
               className="inline-flex items-center gap-2 rounded-full bg-[#FFE7C2] px-5 py-2.5 text-sm font-bold text-[#7f1d2e] shadow-md"
             >
-              Explore Diwali offers
+              Explore offers
               <FaChevronRight className="text-xs" aria-hidden />
             </Link>
           </div>
@@ -315,7 +315,7 @@ const DesktopHomeShowcase = () => {
         </div>
         <div className="grid items-start gap-4 lg:grid-cols-4">
           <article className="overflow-hidden rounded-[1.6rem] bg-[#e07830] px-4 pb-5 pt-6 text-white">
-            <p className="text-center text-xs font-bold tracking-[0.2em]">DIWALI</p>
+            <p className="text-center text-xs font-bold tracking-[0.2em]">SHOP</p>
             <p className="mt-2 text-center font-heading text-2xl font-bold leading-tight">Shop the festival picks</p>
             <div className="mt-4 grid grid-cols-2 gap-2">
               {[

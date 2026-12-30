@@ -241,8 +241,8 @@ const COLLECTION_META = {
     h1: 'Rudraksha and Tulsi Pendants',
   },
   festivals: {
-    title: 'Spiritual Gift Sets for Diwali & Weddings | Gawri Ganga',
-    description: 'Rudraksha, Tulsi and bracelet gift sets for Diwali, Bhai Dooj, weddings and a home puja shelf. Bulk quotes for offices and events.',
+    title: 'Spiritual Gift Sets for Festivals & Weddings | Gawri Ganga',
+    description: 'Rudraksha, Tulsi and bracelet gift sets for festivals, weddings, return gifts and a home puja shelf. Bulk quotes for offices and events.',
     h1: 'Festival and Gift Sets',
   },
 }

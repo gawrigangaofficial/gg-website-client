@@ -6,17 +6,15 @@ import malaImg from '../../assets/HomePage/Our-collection/Mala.webp';
 import spraysImg from '../../assets/HomePage/Our-collection/Maitri.webp';
 
 const MobileAppHome = () => (
-  <section id="diwali-offers" className="gg-mobile-stage md:bg-transparent" aria-label="Diwali offers">
+  <section id="offers" className="gg-mobile-stage md:bg-transparent" aria-label="Offers">
     <div className="px-3 pb-2 pt-3 md:hidden">
       <article className="gg-diwali-panel relative overflow-hidden rounded-[1.4rem] px-4 pb-4 pt-5 text-white">
-        <span className="gg-diya gg-diya-left" aria-hidden />
-        <span className="gg-diya gg-diya-right" aria-hidden />
         <span className="gg-spark gg-spark-a" aria-hidden />
         <span className="gg-spark gg-spark-b" aria-hidden />
         <span className="gg-spark gg-spark-c" aria-hidden />
         <div className="relative z-10 flex items-center justify-between gap-3">
           <div className="pl-5">
-            <p className="text-sm font-semibold text-amber-100">Diwali special</p>
+            <p className="text-sm font-semibold text-amber-100">Special offers</p>
             <p className="mt-2 font-heading text-2xl font-bold leading-tight text-white">Shop malas and bracelets</p>
           </div>
           <div className="relative h-28 w-28 shrink-0">

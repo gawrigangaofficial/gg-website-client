@@ -33,6 +33,7 @@ import {
 } from "react-icons/fa";
 import Loader from "../../components/Loader";
 import { useToast } from "../../components/Toaster";
+import useProductDock from "../../hooks/useProductDock";
 import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../../context/WishlistContext";
 import { useAuth } from "../../context/AuthContext";
@@ -296,7 +297,7 @@ function ProductStoryBlock({ product, stockStatus }) {
   );
 }
 
-function ProductBelowGalleryMedia({ videoUrl, posterUrl, productName, className = "" }) {
+function ProductBelowGalleryMedia({ videoUrl, posterUrl, productName, className = "", hideCertificate = false }) {
   const rdcFrameClass =
     "block w-full rounded-xl border-2 border-primary/20 object-contain";
 
@@ -345,6 +346,9 @@ function ProductBelowGalleryMedia({ videoUrl, posterUrl, productName, className 
     );
   }
 
+  // The certificate graphic is about Rudraksha beads, so products without it (sprays) show nothing here.
+  if (hideCertificate) return null;
+
   return (
     <div className={`w-full max-w-[min(100%,700px)] mx-auto min-w-0 ${className}`}>
       <img
@@ -371,25 +375,26 @@ function ProductStickyCtaBar({
 
   return (
     <div
-      className={`pointer-events-none fixed inset-x-0 bottom-[var(--gg-tabbar-offset)] z-130 px-3 pb-1.5 md:bottom-0 md:px-4 md:pb-4 lg:px-6 ${
+      className={`pointer-events-none fixed inset-x-0 bottom-0 z-130 md:px-4 md:pb-4 lg:px-6 ${
         visible ? "flex" : "max-md:flex md:hidden"
       }`}
     >
-      <div className="pointer-events-auto mx-auto w-full max-w-7xl overflow-hidden rounded-2xl border border-orange-100 bg-white/95 px-2 py-1.5 shadow-lg backdrop-blur-md md:px-5 md:py-3">
-        <div className="flex w-full flex-col gap-1 md:flex-row md:items-center md:justify-between md:gap-4">
-          <p className="text-center text-[10px] font-semibold leading-none text-emerald-700 md:hidden">
-            COD: ₹100 to confirm
-          </p>
+      <div className="pointer-events-auto mx-auto w-full max-w-7xl border-t border-orange-100 bg-white px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] pt-2 shadow-[0_-12px_30px_-16px_rgba(60,30,10,0.4)] max-md:rounded-t-3xl md:overflow-hidden md:rounded-2xl md:border md:bg-white/95 md:px-5 md:py-3 md:shadow-lg md:backdrop-blur-md">
+        <div className="flex w-full items-center gap-3 md:gap-4">
+          <div className="shrink-0 md:hidden">
+            <p className="text-lg font-bold leading-none text-stone-900">{priceLabel}</p>
+            <p className="mt-1 text-[10px] font-semibold leading-none text-emerald-700">COD: ₹100 to confirm</p>
+          </div>
           <div className="hidden min-w-0 flex-1 md:block">
             <p className="truncate text-sm font-semibold text-stone-800">{productName}</p>
             <p className="text-lg font-bold text-primary">{priceLabel}</p>
           </div>
-          <div className="flex w-full gap-2 md:w-auto md:min-w-[320px]">
+          <div className="flex min-w-0 flex-1 gap-2 md:w-auto md:min-w-[320px] md:flex-none">
             <button
               type="button"
               onClick={onBuyNow}
               disabled={!canPurchase}
-              className="flex h-9 flex-1 items-center justify-center gap-1 rounded-full bg-primary px-3 text-xs font-bold text-white disabled:cursor-not-allowed disabled:bg-gray-300 md:h-11 md:rounded-xl md:text-sm"
+              className="flex h-11 flex-1 items-center justify-center gap-1 rounded-full bg-primary px-3 text-sm font-bold text-white active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-gray-300 md:rounded-xl"
             >
               <span>{isPreorder ? "Preorder Now" : "Buy Now"}</span>
               {!isPreorder ? <FaChevronRight className="text-[10px] opacity-90" aria-hidden /> : null}
@@ -398,7 +403,7 @@ function ProductStickyCtaBar({
               type="button"
               onClick={onAddToCart}
               disabled={!canPurchase}
-              className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full border border-primary bg-white px-3 text-xs font-semibold text-primary disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-400 md:h-11 md:rounded-xl md:text-sm"
+              className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full border border-primary bg-white px-2 text-sm font-semibold text-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-400 md:rounded-xl"
             >
               <FaShoppingCart className="shrink-0 text-xs" aria-hidden />
               {canPurchase ? "Add to Cart" : "Out of Stock"}
@@ -411,6 +416,7 @@ function ProductStickyCtaBar({
 }
 
 const ProductPage = () => {
+  useProductDock();
   const { slug } = useParams();
   const navigate = useNavigate();
   const toast = useToast();
@@ -468,6 +474,8 @@ const ProductPage = () => {
   const isRudrakshaProduct =
     product?.category === "Rudraksha" || product?.category === "Rudrakshas";
   const isComboProduct = product?.category === "Combos";
+  // Lab testing and certificates apply to the beads, not to aura sprays.
+  const isSprayProduct = product?.category === "Sprays";
 
   // Normalize API review to UI shape
   const normalizeReview = (r) => ({
@@ -1018,7 +1026,7 @@ const ProductPage = () => {
 
   return (
     <div
-      className={`min-h-screen overflow-x-hidden bg-[#FFFAEB] py-3 pb-[calc(4.25rem+var(--gg-tabbar-offset))] sm:py-6 lg:py-8 ${
+      className={`min-h-screen overflow-x-hidden bg-[#FFFAEB] py-3 pb-[calc(var(--gg-tabbar-offset)+1rem)] sm:py-6 lg:py-8 ${
         showStickyCta ? "md:pb-28 lg:pb-24" : "md:pb-8"
       }`}
     >
@@ -1164,6 +1172,7 @@ const ProductPage = () => {
                   posterUrl={product.images?.[0]}
                   productName={product.name}
                   className="hidden lg:block"
+                  hideCertificate={isSprayProduct}
                 />
               </div>
             </div>
@@ -1450,7 +1459,7 @@ const ProductPage = () => {
                 Secure checkout
               </span>
             </p>
-            <ProductLabCertificateBlock />
+            {!isSprayProduct && <ProductLabCertificateBlock />}
 
 
             <ProductBelowGalleryMedia
@@ -1458,6 +1467,7 @@ const ProductPage = () => {
               posterUrl={product.images?.[0]}
               productName={product.name}
               className="lg:hidden"
+              hideCertificate={isSprayProduct}
             />
 
             {/* Accordion */}
@@ -1509,21 +1519,34 @@ const ProductPage = () => {
                       ),
                     },
                   ].map(({ key, title, icon, content }) => (
-                    <div key={key} className="border-b border-gray-100 last:border-b-0">
+                    <div key={key} className="scroll-mt-36 scroll-mb-28 border-b border-gray-100 last:border-b-0">
                       <button
                         type="button"
-                        onClick={() => toggleAccordion(key)}
-                        className="w-full flex items-center justify-between gap-3 py-3.5 sm:py-4 min-h-[48px] sm:min-h-0 text-left font-bold text-gray-900 hover:text-primary transition-colors touch-manipulation text-sm sm:text-base"
+                        onClick={(event) => {
+                          const section = event.currentTarget.parentElement;
+                          const opening = !accordionOpen.has(key);
+                          toggleAccordion(key);
+                          if (opening) {
+                            requestAnimationFrame(() =>
+                              requestAnimationFrame(() =>
+                                section?.scrollIntoView({ block: "nearest", behavior: "smooth" }),
+                              ),
+                            );
+                          }
+                        }}
+                        className="w-full flex items-center justify-between gap-3 py-3 sm:py-4 min-h-[52px] sm:min-h-0 text-left font-bold text-gray-900 hover:text-primary transition-colors touch-manipulation text-sm sm:text-base"
                         aria-expanded={accordionOpen.has(key)}
                       >
                         <span className="flex items-center gap-2 min-w-0">
                           <span className="text-lg sm:text-xl shrink-0" aria-hidden>{icon}</span>
                           <span className="truncate">{title}</span>
                         </span>
-                        <FaChevronDown
-                          className={`text-primary shrink-0 transition-transform duration-200 ${accordionOpen.has(key) ? "rotate-180" : ""}`}
-                          aria-hidden
-                        />
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-50 ring-1 ring-orange-100">
+                          <FaChevronDown
+                            className={`text-xs text-[#c2410c] transition-transform duration-200 ${accordionOpen.has(key) ? "rotate-180" : ""}`}
+                            aria-hidden
+                          />
+                        </span>
                       </button>
                       {accordionOpen.has(key) && (
                         <div className="pb-4 sm:pb-5 pt-0 pl-8 pr-0 min-w-0 max-w-full overflow-hidden">

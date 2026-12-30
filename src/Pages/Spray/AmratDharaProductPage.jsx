@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import useProductDock from '../../hooks/useProductDock'
 import { Link } from 'react-router-dom';
 import { FaArrowLeft, FaHeart, FaRegHeart, FaShoppingCart, FaStar, FaPlus, FaMinus, FaTruck, FaShieldAlt, FaLeaf } from 'react-icons/fa';
 import { apiFetch } from '../../config/api';
@@ -14,12 +15,13 @@ import OtherSpraysSection from '../../components/OtherSpraysSection';
 import { submitPreorderRequest } from '../../utils/preorderRequest';
 import { trackViewContent } from '../../utils/analytics.js';
 import Breadcrumbs, { ExploreLinks } from '../../components/Breadcrumbs';
-import amratDharaBg from '../../assets/Sprayelem/Amratdhara/amratdharabg.png';
-import bigWave from '../../assets/Sprayelem/Amratdhara/bigwave.png';
-import smallWave from '../../assets/Sprayelem/Amratdhara/small wave.png';
-import smallWave2 from '../../assets/Sprayelem/Amratdhara/smallwave2.png';
+import amratDharaBg from '../../assets/Sprayelem/Amratdhara/amratdharabg.webp';
+import bigWave from '../../assets/Sprayelem/Amratdhara/bigwave.webp';
+import smallWave from '../../assets/Sprayelem/Amratdhara/small wave.webp';
+import smallWave2 from '../../assets/Sprayelem/Amratdhara/smallwave2.webp';
 
 const AmratDharaProductPage = () => {
+  useProductDock();
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
   const { isAuthenticated, user } = useAuth();
@@ -242,7 +244,7 @@ const AmratDharaProductPage = () => {
   const maxOrderQty = getMaxOrderQuantity(product);
 
   return (
-    <section className="relative pb-[calc(4.5rem+var(--gg-tabbar-offset))] md:overflow-hidden md:pb-0">
+    <section className="relative pb-[calc(var(--gg-tabbar-offset)+1.5rem)] md:overflow-hidden md:pb-0">
       <img src={amratDharaBg} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
       <div className="pointer-events-none absolute inset-0 bg-white/35" />
       <div className="pointer-events-none absolute inset-0 z-0">
@@ -323,7 +325,7 @@ const AmratDharaProductPage = () => {
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center gap-2 max-md:fixed max-md:inset-x-3 max-md:bottom-[var(--gg-tabbar-offset)] max-md:z-130 max-md:mt-0 max-md:rounded-2xl max-md:border max-md:border-stone-200 max-md:bg-white/95 max-md:p-1.5 max-md:shadow-lg max-md:backdrop-blur sm:gap-3">
+              <div className="mt-5 flex items-center gap-2 max-md:fixed max-md:inset-x-3 max-md:bottom-[calc(env(safe-area-inset-bottom,0px)+0.5rem)] max-md:z-130 max-md:mt-0 max-md:rounded-2xl max-md:border max-md:border-stone-200 max-md:bg-white/95 max-md:p-1.5 max-md:shadow-lg max-md:backdrop-blur sm:gap-3">
                 <button type="button" onClick={handleWishlist} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#1a6ba0]/35 text-[#1a6ba0]">
                   {inWishlist ? <FaHeart className="text-xl" /> : <FaRegHeart className="text-xl" />}
                 </button>
@@ -509,7 +511,7 @@ const AmratDharaProductPage = () => {
               <input value={reviewName} onChange={(e) => setReviewName(e.target.value)} placeholder="Your Name" className="rounded-lg border border-[#1a6ba0]/20 bg-white px-3 py-2 text-sm outline-none" />
               <div className="flex items-center gap-1 rounded-lg border border-[#1a6ba0]/20 bg-white px-3 py-2">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <button key={star} type="button" onClick={() => setReviewRating(star)} onMouseEnter={() => setReviewHover(star)} onMouseLeave={() => setReviewHover(0)}>
+                  <button key={star} type="button" aria-label={`${star} star${star > 1 ? 's' : ''}`} className="flex h-10 w-10 items-center justify-center text-2xl md:h-auto md:w-auto md:text-base" onClick={() => setReviewRating(star)} onMouseEnter={() => setReviewHover(star)} onMouseLeave={() => setReviewHover(0)}>
                     <FaStar className={(reviewHover || reviewRating) >= star ? 'text-[#2283c7]' : 'text-gray-300'} />
                   </button>
                 ))}

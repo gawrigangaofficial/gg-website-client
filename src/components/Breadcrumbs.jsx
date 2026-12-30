@@ -60,12 +60,15 @@ export function ExploreLinks() {
   if (!links.length) return null
 
   return (
-    <nav aria-label="More pages" className="mb-6 flex flex-wrap gap-2">
+    <nav
+      aria-label="More pages"
+      className="-mx-1 mb-5 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] md:mx-0 md:mb-6 md:flex-wrap md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
+    >
       {links.map((item) => (
         <Link
           key={item.href}
           to={item.href}
-          className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-stone-800 ring-1 ring-orange-200 hover:text-primary"
+          className="shrink-0 whitespace-nowrap rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 ring-1 ring-orange-200 hover:text-primary md:py-1.5"
         >
           {item.label}
         </Link>
